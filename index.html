@@ -3,407 +3,138 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Site-ul Gimnaziului Nr. 67 din satul Revaca. Informații, orar, noutăți și date de contact.">
-  <meta name="theme-color" content="#102a43">
-  <title>Gimnaziul Nr. 67 | Satul Revaca</title>
+  <meta name="description" content="Site de prezentare al Gimnaziului nr. 67 din satul Revaca, municipiul Chișinău.">
+  <title>Gimnaziul nr. 67 – Revaca</title>
   <style>
-    /* ===== Stiluri generale ===== */
-    :root {
-      --navy: #102a43;
-      --blue: #1769aa;
-      --blue-light: #eaf3fb;
-      --ink: #243b53;
-      --muted: #627d98;
-      --white: #ffffff;
-      --line: #d9e2ec;
-      --surface: #f5f8fc;
-      --shadow: 0 12px 32px rgba(16, 42, 67, .09);
-      --radius: 18px;
-    }
-
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: 86px; }
-    body {
-      margin: 0;
-      font-family: Arial, Helvetica, sans-serif;
-      color: var(--ink);
-      background: var(--white);
-      line-height: 1.65;
-    }
-    a { color: inherit; text-decoration: none; }
-    button, input, textarea { font: inherit; }
-    .container { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
-    .section { padding: 82px 0; }
-    .section.alt { background: var(--surface); }
-    .eyebrow {
-      color: var(--blue); font-size: .78rem; font-weight: 800;
-      letter-spacing: .13em; text-transform: uppercase;
-    }
-    .section-heading { max-width: 680px; margin-bottom: 34px; }
-    .section-heading h2 { margin: 8px 0 12px; color: var(--navy); font-size: clamp(2rem, 4vw, 2.7rem); line-height: 1.15; }
-    .section-heading p { margin: 0; color: var(--muted); }
-
-    /* ===== Antet și navigație ===== */
-    .site-header {
-      position: sticky; top: 0; z-index: 20; background: rgba(255,255,255,.96);
-      border-bottom: 1px solid var(--line); backdrop-filter: blur(12px);
-    }
-    .nav-wrap { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
-    .brand { display: flex; align-items: center; gap: 12px; font-weight: 800; color: var(--navy); line-height: 1.2; }
-    .brand-mark {
-      width: 44px; height: 44px; display: grid; place-items: center; border-radius: 13px;
-      color: white; background: var(--blue); font-size: 1.25rem;
-    }
-    .brand small { display: block; color: var(--muted); font-size: .72rem; font-weight: 600; margin-top: 4px; }
-    .nav-links { display: flex; align-items: center; gap: 25px; }
-    .nav-links a { color: var(--ink); font-size: .94rem; font-weight: 700; transition: color .2s; }
-    .nav-links a:hover, .nav-links a:focus-visible { color: var(--blue); }
-    .menu-toggle {
-      display: none; border: 1px solid var(--line); background: white; color: var(--navy);
-      width: 44px; height: 44px; border-radius: 12px; cursor: pointer; font-size: 1.4rem;
-    }
-
-    /* ===== Prima secțiune ===== */
-    .hero {
-      position: relative; overflow: hidden; padding: 88px 0 72px;
-      background: linear-gradient(120deg, #edf5fc 0%, #fff 62%, #eaf3fb 100%);
-    }
-    .hero::after {
-      content: ""; position: absolute; width: 420px; height: 420px; border-radius: 50%;
-      right: -130px; top: -160px; background: rgba(23,105,170,.08);
-    }
-    .hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: 1.35fr .8fr; gap: 42px; align-items: center; }
-    .hero h1 { color: var(--navy); font-size: clamp(2.5rem, 6vw, 4.5rem); line-height: 1.04; margin: 14px 0 20px; letter-spacing: -.04em; }
-    .hero h1 span { color: var(--blue); }
-    .hero-copy { max-width: 650px; color: var(--muted); font-size: 1.08rem; }
-    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
-    .btn {
-      display: inline-flex; justify-content: center; align-items: center; gap: 8px;
-      padding: 13px 20px; border-radius: 11px; font-weight: 800; border: 2px solid transparent;
-      cursor: pointer; transition: transform .2s, background .2s;
-    }
-    .btn:hover { transform: translateY(-2px); }
-    .btn-primary { background: var(--blue); color: white; }
-    .btn-primary:hover { background: #10558c; }
-    .btn-outline { border-color: var(--line); color: var(--navy); background: white; }
-    .announcement {
-      padding: 27px; border-radius: var(--radius); background: white; box-shadow: var(--shadow);
-      border: 1px solid rgba(217,226,236,.8);
-    }
-    .announcement h2 { margin: 0 0 18px; color: var(--navy); font-size: 1.25rem; }
-    .notice { display: flex; gap: 13px; padding: 13px 0; border-top: 1px solid var(--line); }
-    .notice-icon { flex: 0 0 38px; height: 38px; display: grid; place-items: center; border-radius: 11px; background: var(--blue-light); }
-    .notice strong { display: block; color: var(--navy); font-size: .94rem; }
-    .notice small { color: var(--muted); }
-
-    /* ===== Carduri și informații ===== */
-    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-    .info-card, .news-card {
-      background: white; border: 1px solid var(--line); border-radius: var(--radius);
-      padding: 25px; box-shadow: 0 5px 18px rgba(16,42,67,.04);
-    }
-    .info-icon { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 14px; background: var(--blue-light); font-size: 1.4rem; }
-    .info-card h3, .news-card h3 { margin: 15px 0 8px; color: var(--navy); }
-    .info-card p, .news-card p { margin: 0; color: var(--muted); }
-    .values { margin-top: 32px; padding: 25px 28px; border-left: 4px solid var(--blue); border-radius: 0 14px 14px 0; background: var(--blue-light); }
-    .values h3 { margin: 0 0 7px; color: var(--navy); }
-    .values p { margin: 0; color: var(--ink); }
-
-    /* ===== Orar ===== */
-    .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 16px; background: white; box-shadow: var(--shadow); }
-    table { width: 100%; border-collapse: collapse; min-width: 560px; }
-    th, td { padding: 16px 18px; text-align: left; border-bottom: 1px solid var(--line); }
-    th { background: var(--navy); color: white; font-size: .9rem; }
-    tbody tr:last-child td { border-bottom: 0; }
-    tbody tr:nth-child(even) { background: #f7fafd; }
-    td:first-child { font-weight: 800; color: var(--navy); }
-    .table-note { color: var(--muted); font-size: .9rem; margin: 14px 2px 0; }
-
-    /* ===== Noutăți ===== */
-    .news-card { padding: 0; overflow: hidden; }
-    .news-top { padding: 22px 24px 0; }
-    .date-pill { display: inline-block; padding: 5px 10px; border-radius: 30px; background: var(--blue-light); color: var(--blue); font-size: .78rem; font-weight: 800; }
-    .news-body { padding: 0 24px 24px; }
-    .news-body h3 { margin-top: 12px; }
-
-    /* ===== Contact ===== */
-    .contact-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 26px; align-items: start; }
-    .contact-panel, .contact-form { padding: 28px; border: 1px solid var(--line); border-radius: var(--radius); background: white; box-shadow: var(--shadow); }
-    .contact-item { padding: 13px 0; border-bottom: 1px solid var(--line); }
-    .contact-item:last-child { border-bottom: 0; }
-    .contact-item strong { display: block; color: var(--navy); }
-    .contact-item span { color: var(--muted); overflow-wrap: anywhere; }
-    .contact-form h3 { margin: 0 0 18px; color: var(--navy); }
-    .field { margin-bottom: 15px; }
-    .field label { display: block; margin-bottom: 6px; font-weight: 700; color: var(--ink); font-size: .9rem; }
-    .field input, .field textarea {
-      width: 100%; padding: 12px 13px; border: 1px solid #c7d3df; border-radius: 10px;
-      background: #fbfdff; color: var(--ink); outline: none;
-    }
-    .field input:focus, .field textarea:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(23,105,170,.12); }
-    .field textarea { min-height: 120px; resize: vertical; }
-    .form-message { display: none; margin-top: 14px; padding: 12px; border-radius: 10px; background: #e8f6ee; color: #17623a; font-weight: 700; }
-
-    /* ===== Subsol ===== */
-    footer { padding: 27px 0; background: var(--navy); color: #eaf2f8; }
-    .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
-    footer p { margin: 0; font-size: .9rem; }
-    footer small { color: #bdcddd; }
-
-    /* ===== Adaptare pentru telefon și tabletă ===== */
-    @media (max-width: 820px) {
-      .hero-grid, .contact-grid { grid-template-columns: 1fr; }
-      .hero { padding: 65px 0; }
-      .cards { grid-template-columns: repeat(2, 1fr); }
-      .nav-links { gap: 15px; }
-    }
-    @media (max-width: 640px) {
-      .container { width: min(100% - 30px, 1120px); }
-      .section { padding: 62px 0; }
-      .nav-wrap { min-height: 68px; }
-      .menu-toggle { display: block; }
-      .nav-links {
-        display: none; position: absolute; top: 68px; left: 0; right: 0; padding: 14px 20px 20px;
-        background: white; border-bottom: 1px solid var(--line); box-shadow: var(--shadow);
-        flex-direction: column; align-items: stretch; gap: 0;
-      }
-      .nav-links.open { display: flex; }
-      .nav-links a { padding: 12px 5px; border-bottom: 1px solid var(--line); }
-      .nav-links a:last-child { border-bottom: 0; }
-      .cards { grid-template-columns: 1fr; }
-      .hero h1 { font-size: clamp(2.35rem, 12vw, 3.4rem); }
-      .announcement { padding: 22px; }
-      .footer-inner { flex-direction: column; align-items: flex-start; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      *, *::before, *::after { transition-duration: .01ms !important; }
-    }
+    :root{--blue:#174a78;--blue2:#246da6;--gold:#e6b64c;--ink:#1d2935;--muted:#657586;--bg:#f4f7fb;--white:#fff;--line:#e3eaf1}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
+    a{color:inherit;text-decoration:none}.wrap{width:min(1100px,92%);margin:auto}
+    header{background:#fff;position:sticky;top:0;z-index:10;box-shadow:0 2px 12px #173b5a12}
+    .nav{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .brand{display:flex;align-items:center;gap:12px;font-weight:800;color:var(--blue);font-size:17px}
+    .logo{width:43px;height:43px;border-radius:12px;background:var(--blue);color:white;display:grid;place-items:center;font-weight:800}
+    nav{display:flex;gap:20px;flex-wrap:wrap;font-size:14px;font-weight:700;color:#40566b}
+    nav a:hover{color:var(--blue2)}
+    .hero{background:linear-gradient(120deg,#123c65ee,#246da6dd),linear-gradient(45deg,#123c65,#246da6);color:white;padding:88px 0 82px}
+    .hero .eyebrow{color:#ffdf8c;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;font-size:12px}
+    h1{font-size:clamp(34px,6vw,58px);line-height:1.08;margin:15px 0;max-width:780px}
+    .hero p{font-size:18px;max-width:650px;color:#e6f0fa}
+    .btn{display:inline-block;background:var(--gold);color:#263442;padding:12px 20px;border-radius:9px;font-weight:800;margin-top:14px}
+    section{padding:58px 0}.section-title{font-size:30px;color:var(--blue);margin:0 0 8px}.lead{color:var(--muted);margin:0 0 26px}
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .card{background:white;border:1px solid var(--line);border-radius:15px;padding:23px;box-shadow:0 5px 18px #183b5b08}
+    .card h3{color:var(--blue);margin:0 0 8px}.icon{font-size:25px;margin-bottom:8px}
+    .contact-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:22px;align-items:start}
+    .contact-info p{margin:10px 0}.contact-info strong{color:var(--blue)}
+    form{display:grid;gap:13px}.field{display:grid;gap:6px}label{font-size:14px;font-weight:700;color:#34495c}
+    input,textarea,select{width:100%;padding:12px 13px;border:1px solid #ccd8e3;border-radius:8px;font:inherit;background:#fff;color:var(--ink)}
+    input:focus,textarea:focus,select:focus{outline:2px solid #8db9dc;border-color:var(--blue2)}
+    textarea{min-height:140px;resize:vertical}.submit{border:0;background:var(--blue);color:white;border-radius:9px;padding:13px 18px;font-weight:800;font-size:15px;cursor:pointer}
+    .submit:hover{background:var(--blue2)}.small{font-size:12px;color:var(--muted);margin:0}
+    .notice{background:#fff7df;border:1px solid #f0d58a;color:#684f12;padding:13px 15px;border-radius:9px;font-size:13px;margin-top:16px}
+    footer{background:#102f4d;color:#dce8f2;padding:25px 0;text-align:center;font-size:13px}
+    .demo{display:inline-block;background:#fff2cc;color:#72550b;padding:5px 9px;border-radius:20px;font-size:11px;font-weight:800;margin-left:8px;vertical-align:middle}
+    @media(max-width:760px){.nav{padding:12px 0;align-items:flex-start;flex-direction:column}nav{gap:12px}.hero{padding:62px 0}.cards,.contact-grid{grid-template-columns:1fr}section{padding:42px 0}}
   </style>
 </head>
 <body>
-  <!-- Antetul site-ului și meniul principal -->
-  <header class="site-header">
-    <div class="container nav-wrap">
-      <a class="brand" href="#acasa" aria-label="Gimnaziul Nr. 67 - Acasă">
-        <span class="brand-mark" aria-hidden="true">67</span>
-        <span>Gimnaziul Nr. 67<small>Satul Revaca</small></span>
-      </a>
-      <button class="menu-toggle" id="menuToggle" aria-label="Deschide meniul" aria-expanded="false" aria-controls="mainNav">☰</button>
-      <nav class="nav-links" id="mainNav" aria-label="Navigare principală">
-        <a href="#acasa">Acasă</a>
-        <a href="#despre">Despre noi</a>
-        <a href="#orar">Orar</a>
-        <a href="#noutati">Noutăți</a>
-        <a href="#contact">Contact</a>
-      </nav>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#acasa"><span class="logo">67</span><span>Gimnaziul nr. 67<br><small>Satul Revaca</small></span></a>
+    <nav aria-label="Navigare principală">
+      <a href="#acasa">Acasă</a><a href="#despre">Despre noi</a><a href="#informatii">Informații</a><a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="acasa">
+    <div class="wrap">
+      <div class="eyebrow">Satul Revaca · Municipiul Chișinău</div>
+      <h1>Bine ați venit la Gimnaziul nr. 67!</h1>
+      <p>Un spațiu dedicat învățării, dezvoltării și formării viitoarelor generații. Limba de predare: română.</p>
+      <a class="btn" href="#despre">Descoperă gimnaziul</a>
     </div>
-  </header>
+  </section>
 
-  <main>
-    <!-- 1. Acasă: mesaj de bun venit și anunțuri -->
-    <section class="hero" id="acasa">
-      <div class="container hero-grid">
-        <div>
-          <span class="eyebrow">Educație • Respect • Viitor</span>
-          <h1>Bine ați venit la <span>Gimnaziul Nr. 67</span></h1>
-          <p class="hero-copy">Un loc în care curiozitatea este încurajată, cunoștințele prind valoare, iar fiecare elev este sprijinit să-și descopere potențialul. Ne bucurăm să fim alături de elevi, părinți și profesori.</p>
-          <div class="actions">
-            <a class="btn btn-primary" href="#orar">Vezi orarul <span aria-hidden="true">→</span></a>
-            <a class="btn btn-outline" href="#despre">Descoperă gimnaziul</a>
-          </div>
-        </div>
-        <aside class="announcement" aria-label="Anunțuri rapide">
-          <h2>Anunțuri rapide</h2>
-          <div class="notice">
-            <span class="notice-icon" aria-hidden="true">📌</span>
-            <div><strong>Programul lecțiilor</strong><small>Consultați orarul și urmăriți actualizările publicate de administrație.</small></div>
-          </div>
-          <div class="notice">
-            <span class="notice-icon" aria-hidden="true">📅</span>
-            <div><strong>Evenimente școlare</strong><small>Aici vor fi publicate activitățile și evenimentele următoare.</small></div>
-          </div>
-          <div class="notice">
-            <span class="notice-icon" aria-hidden="true">ℹ️</span>
-            <div><strong>Informații pentru părinți</strong><small>Pentru întrebări, utilizați datele din secțiunea Contact.</small></div>
-          </div>
-        </aside>
+  <section id="despre">
+    <div class="wrap">
+      <h2 class="section-title">Despre gimnaziu</h2>
+      <p class="lead">Informații generale despre instituția noastră.</p>
+      <div class="cards">
+        <article class="card"><div class="icon">🏫</div><h3>Instituția</h3><p>Gimnaziul nr. 67 este situat în satul Revaca, municipiul Chișinău.</p></article>
+        <article class="card"><div class="icon">📚</div><h3>Limba de predare</h3><p>Procesul de învățământ se desfășoară în limba română.</p></article>
+        <article class="card"><div class="icon">📍</div><h3>Adresa</h3><p>Strada Ștefan cel Mare (și Sfînt), nr. 17, satul Revaca, municipiul Chișinău.</p></article>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- 2. Despre noi: prezentare și valori -->
-    <section class="section" id="despre">
-      <div class="container">
-        <div class="section-heading">
-          <span class="eyebrow">Despre instituție</span>
-          <h2>Învățăm împreună, construim viitorul</h2>
-          <p>Gimnaziul Nr. 67 din satul Revaca este o comunitate educațională în care elevii sunt încurajați să învețe, să colaboreze și să devină persoane responsabile. Completează acest text cu istoricul și informațiile oficiale ale instituției.</p>
-        </div>
-        <div class="cards">
-          <article class="info-card">
-            <div class="info-icon" aria-hidden="true">🏫</div>
-            <h3>Clase și elevi</h3>
-            <p><strong>[Adaugă numărul real]</strong> clase și <strong>[numărul de elevi]</strong> elevi. Actualizează aceste date la începutul fiecărui an școlar.</p>
-          </article>
-          <article class="info-card">
-            <div class="info-icon" aria-hidden="true">🎨</div>
-            <h3>Activități extracurriculare</h3>
-            <p>Activități sportive, artistice, culturale și proiecte educaționale — <strong>[completează cu activitățile organizate în gimnaziu]</strong>.</p>
-          </article>
-          <article class="info-card">
-            <div class="info-icon" aria-hidden="true">🤝</div>
-            <h3>Comunitate</h3>
-            <p>Elevi, părinți, profesori și parteneri locali contribuie împreună la un mediu sigur, prietenos și motivant.</p>
-          </article>
-        </div>
-        <div class="values">
-          <h3>Valorile noastre</h3>
-          <p>Respect reciproc, responsabilitate, corectitudine, curiozitate, colaborare și dorința de a progresa. Scopul nostru este să oferim fiecărui elev șanse de dezvoltare și o educație de calitate.</p>
-        </div>
+  <section id="informatii" style="background:#eaf1f7">
+    <div class="wrap">
+      <h2 class="section-title">Informații utile</h2>
+      <p class="lead">Această secțiune va fi completată cu informațiile oficiale ale gimnaziului.</p>
+      <div class="cards">
+        <article class="card"><h3>Conducerea</h3><p>Informațiile despre conducerea instituției vor fi adăugate după confirmare.</p></article>
+        <article class="card"><h3>Cadre didactice</h3><p>Lista profesorilor și disciplinele predate vor fi publicate aici.</p></article>
+        <article class="card"><h3>Noutăți și activități</h3><p>Aici vor apărea anunțurile, evenimentele și activitățile gimnaziului.</p></article>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- 3. Orar: înlocuiește orele demonstrative cu programul oficial -->
-    <section class="section alt" id="orar">
-      <div class="container">
-        <div class="section-heading">
-          <span class="eyebrow">Program școlar</span>
-          <h2>Orarul lecțiilor</h2>
-          <p>Mai jos este un model demonstrativ. Introduceți orele exacte și pauzele aprobate de administrația gimnaziului.</p>
+  <section id="contact">
+    <div class="wrap">
+      <h2 class="section-title">Contactează-ne</h2>
+      <p class="lead">Ai o întrebare sau dorești să transmiți un mesaj? Completează formularul.</p>
+      <div class="contact-grid">
+        <div class="card contact-info">
+          <h3>Date de contact</h3>
+          <p><strong>Instituție:</strong><br>Gimnaziul nr. 67</p>
+          <p><strong>Adresă:</strong><br>Str. Ștefan cel Mare (și Sfînt), nr. 17, satul Revaca, municipiul Chișinău</p>
+          <p><strong>Limba de predare:</strong><br>Română</p>
+          <p><strong>E-mail de testare:</strong><br><a href="mailto:cazacumarian840@gmail.com">cazacumarian840@gmail.com</a></p>
+          <div class="notice"><strong>Versiune de testare:</strong> adresa de e-mail de mai sus este folosită momentan pentru verificarea formularului și nu este prezentată ca adresă oficială a gimnaziului.</div>
         </div>
-        <div class="table-wrap">
-          <table>
-            <thead><tr><th>Activitate</th><th>Început</th><th>Sfârșit</th><th>Observații</th></tr></thead>
-            <tbody>
-              <tr><td>Lecția I</td><td>[08:00]</td><td>[08:45]</td><td>[Completează]</td></tr>
-              <tr><td>Pauză</td><td>[08:45]</td><td>[08:55]</td><td>—</td></tr>
-              <tr><td>Lecția II</td><td>[08:55]</td><td>[09:40]</td><td>[Completează]</td></tr>
-              <tr><td>Pauză</td><td>[09:40]</td><td>[09:50]</td><td>—</td></tr>
-              <tr><td>Lecția III</td><td>[09:50]</td><td>[10:35]</td><td>[Completează]</td></tr>
-              <tr><td>Pauză</td><td>[10:35]</td><td>[10:45]</td><td>—</td></tr>
-              <tr><td>Lecția IV</td><td>[10:45]</td><td>[11:30]</td><td>[Completează]</td></tr>
-              <tr><td>Lecția V</td><td>[11:40]</td><td>[12:25]</td><td>[Dacă este cazul]</td></tr>
-              <tr><td>Lecția VI</td><td>[12:35]</td><td>[13:20]</td><td>[Dacă este cazul]</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p class="table-note">Notă: orarul afișat este un exemplu pentru macheta site-ului și nu reprezintă programul oficial al instituției.</p>
-      </div>
-    </section>
 
-    <!-- 4. Noutăți: exemple de carduri care pot fi înlocuite cu anunțuri reale -->
-    <section class="section" id="noutati">
-      <div class="container">
-        <div class="section-heading">
-          <span class="eyebrow">Din viața gimnaziului</span>
-          <h2>Noutăți și evenimente</h2>
-          <p>Urmărește activitățile, proiectele și reușitele comunității noastre școlare.</p>
-        </div>
-        <div class="cards">
-          <article class="news-card">
-            <div class="news-top"><span class="date-pill">[Data evenimentului]</span></div>
-            <div class="news-body">
-              <h3>Concurs școlar</h3>
-              <p>Elevii sunt invitați să participe la un concurs de cunoștințe și creativitate. Adaugă aici disciplina, condițiile și rezultatele concursului.</p>
-            </div>
-          </article>
-          <article class="news-card">
-            <div class="news-top"><span class="date-pill">[Data evenimentului]</span></div>
-            <div class="news-body">
-              <h3>Serbare și activitate culturală</h3>
-              <p>O activitate dedicată tradițiilor, talentului și implicării elevilor. Completează cu denumirea și detaliile evenimentului real.</p>
-            </div>
-          </article>
-          <article class="news-card">
-            <div class="news-top"><span class="date-pill">[Data evenimentului]</span></div>
-            <div class="news-body">
-              <h3>Proiect educațional</h3>
-              <p>Un proiect prin care elevii învață să colaboreze și să găsească soluții creative. Adaugă descrierea, participanții și fotografiile.</p>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- 5. Contact: completează datele oficiale înainte de publicare -->
-    <section class="section alt" id="contact">
-      <div class="container">
-        <div class="section-heading">
-          <span class="eyebrow">Suntem aici pentru dumneavoastră</span>
-          <h2>Contact</h2>
-          <p>Pentru informații suplimentare, vă rugăm să luați legătura cu administrația gimnaziului.</p>
-        </div>
-        <div class="contact-grid">
-          <div class="contact-panel">
-            <div class="contact-item"><strong>📍 Adresă</strong><span>[Adaugă adresa exactă], satul Revaca, mun. Chișinău, Republica Moldova</span></div>
-            <div class="contact-item"><strong>✉️ E-mail</strong><span>[Adaugă adresa oficială de e-mail]</span></div>
-            <div class="contact-item"><strong>☎️ Telefon</strong><span>[Adaugă numărul de telefon]</span></div>
-            <div class="contact-item"><strong>🕘 Programul secretariatului</strong><span>[Ex.: Luni–Vineri, 08:00–16:00]</span></div>
-          </div>
-          <form class="contact-form" id="contactForm">
-            <h3>Trimite un mesaj</h3>
+        <div class="card">
+          <h3>Trimite mesaj <span class="demo">TEST</span></h3>
+          <form action="https://formsubmit.co/cazacumarian840@gmail.com" method="POST">
+            <input type="hidden" name="_subject" value="Mesaj nou de pe site-ul Gimnaziului nr. 67">
+            <input type="hidden" name="_template" value="table">
+            <input type="hidden" name="_captcha" value="true">
             <div class="field">
               <label for="name">Numele și prenumele</label>
-              <input id="name" name="name" type="text" placeholder="Numele tău" required>
+              <input id="name" name="Nume" type="text" maxlength="100" autocomplete="name" placeholder="Scrie numele tău" required>
             </div>
             <div class="field">
-              <label for="email">Adresa de e-mail</label>
-              <input id="email" name="email" type="email" placeholder="nume@exemplu.md" required>
+              <label for="email">Adresa ta de e-mail</label>
+              <input id="email" name="E-mail expeditor" type="email" maxlength="150" autocomplete="email" placeholder="exemplu@email.com" required>
             </div>
             <div class="field">
-              <label for="message">Mesaj</label>
-              <textarea id="message" name="message" placeholder="Scrie mesajul aici..." required></textarea>
+              <label for="topic">Subiectul mesajului</label>
+              <select id="topic" name="Subiect" required>
+                <option value="" selected disabled>Alege subiectul</option>
+                <option>Solicitare de informații</option>
+                <option>Întrebare</option>
+                <option>Sugestie</option>
+                <option>Alt subiect</option>
+              </select>
             </div>
-            <button class="btn btn-primary" type="submit">Trimite mesajul</button>
-            <p class="form-message" id="formMessage" role="status" aria-live="polite">Mesajul a fost pregătit. Aceasta este o demonstrație: formularul nu trimite date către gimnaziu.</p>
-            <small style="display:block;color:#627d98;margin-top:10px">Formular demonstrativ, fără backend. Pentru primirea mesajelor este necesară conectarea la un serviciu sau la un server.</small>
+            <div class="field">
+              <label for="message">Mesajul</label>
+              <textarea id="message" name="Mesaj" maxlength="3000" placeholder="Scrie mesajul aici..." required></textarea>
+            </div>
+            <button class="submit" type="submit">Trimite mesajul</button>
+            <p class="small">Prin trimitere, mesajul și datele completate sunt transmise serviciului FormSubmit și adresei de testare. Nu include parole, date personale sensibile sau informații private despre elevi.</p>
           </form>
         </div>
       </div>
-    </section>
-  </main>
-
-  <!-- 6. Subsolul paginii -->
-  <footer>
-    <div class="container footer-inner">
-      <p><strong>Gimnaziul Nr. 67 — Satul Revaca</strong><br><small>Educație pentru un viitor mai bun.</small></p>
-      <p><small>© <span id="year"></span> Gimnaziul Nr. 67. Informațiile se actualizează de către instituție.</small></p>
     </div>
-  </footer>
+  </section>
+</main>
 
-  <script>
-    // Deschide și închide meniul mobil.
-    const menuToggle = document.getElementById('menuToggle');
-    const mainNav = document.getElementById('mainNav');
-
-    menuToggle.addEventListener('click', () => {
-      const isOpen = mainNav.classList.toggle('open');
-      menuToggle.setAttribute('aria-expanded', String(isOpen));
-      menuToggle.setAttribute('aria-label', isOpen ? 'Închide meniul' : 'Deschide meniul');
-      menuToggle.textContent = isOpen ? '✕' : '☰';
-    });
-
-    // Închide meniul după selectarea unei secțiuni.
-    mainNav.querySelectorAll('a').forEach(link => {
-      link.addEventListener('click', () => {
-        mainNav.classList.remove('open');
-        menuToggle.setAttribute('aria-expanded', 'false');
-        menuToggle.setAttribute('aria-label', 'Deschide meniul');
-        menuToggle.textContent = '☰';
-      });
-    });
-
-    // Afișează anul curent automat.
-    document.getElementById('year').textContent = new Date().getFullYear();
-
-    // Formular demonstrativ: confirmă completarea, dar nu transmite date.
-    document.getElementById('contactForm').addEventListener('submit', event => {
-      event.preventDefault();
-      const confirmation = document.getElementById('formMessage');
-      confirmation.style.display = 'block';
-      confirmation.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-      event.target.reset();
-    });
-  </script>
+<footer>
+  <div class="wrap">© <span id="year"></span> Gimnaziul nr. 67 · Satul Revaca, municipiul Chișinău<br>Site în curs de dezvoltare.</div>
+</footer>
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
 </body>
 </html>
